@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testcase-skills-local"
+version = "0.1.0"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+casekit = "test_case_workflow:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/test-case-workflow/scripts"}
+packages = ["casekit", "casekit.models", "casekit.exporters"]
+py-modules = ["test_case_workflow"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
